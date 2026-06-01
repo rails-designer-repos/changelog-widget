@@ -1,10 +1,275 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+:root {
+  --c-surface: oklch(1 0 0);
+  --c-text: oklch(.25 .02 260);
+  --c-text-secondary: oklch(.55 .02 260);
+  --c-border: oklch(.9 .01 260);
+  --c-primary: oklch(.55 .15 250);
+  --c-shadow: oklch(.2 .05 260 / .08);
+  --c-backdrop: oklch(.2 .05 260 / .05);
+  --radius: .75rem;
+  --shadow: 0 4px 24px -2px var(--c-shadow), 0 2px 8px -2px var(--c-shadow);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--c-text);
+  background: oklch(.97 .005 260);
+}
+
+embed-content {
+  position: fixed;
+  inset: 1rem 1rem auto auto;
+  z-index: 50;
+  display: block;
+  font-family: system-ui, -apple-system, sans-serif;
+
+  & button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem; height: 2.75rem;
+    padding: 0;
+    cursor: pointer;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+
+    &:hover { box-shadow: 0 6px 32px -4px var(--c-shadow); }
+
+    & svg {
+      width: 1.25rem; height: 1.25rem;
+      color: var(--c-text);
+    }
+
+    & [badge] {
+      position: absolute;
+      top: -.375rem; right: -.375rem;
+      display: grid;
+      place-items: center;
+      min-width: .75rem;
+      padding: .25rem;
+      font-size: .65rem;
+      font-weight: 600;
+      line-height: 1;
+      color: oklch(1 0 0);
+      background: oklch(.55 .2 25);
+      border-radius: 9999px;
+      opacity: 0;
+      scale: 0;
+      transition: opacity 200ms ease, scale 200ms ease;
+
+      &:not(:empty) {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+  }
+
+  & [panel] {
+    position: absolute;
+    top: calc(100% + .5rem); right: 0;
+    width: 22rem;
+    max-height: 28rem;
+    overflow: hidden;
+    display: none;
+    opacity: 0;
+    scale: .95;
+    transform-origin: top right;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition:
+      display 200ms allow-discrete,
+      opacity 200ms ease,
+      scale 200ms ease;
+
+    @starting-style {
+      opacity: 0;
+      scale: .95;
+    }
+  }
+
+  &[data-open="true"] [panel] {
+    display: block;
+    opacity: 1;
+    scale: 1;
+  }
+
+  & [header] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--c-border);
+
+    & h2 {
+      margin: 0;
+      font-size: .9375rem;
+      font-weight: 600;
+      color: var(--c-text);
+    }
+
+    & a {
+      font-size: .8125rem;
+      color: var(--c-primary);
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  & [items] {
+    max-height: calc(28rem - 3.5rem);
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    list-style: none;
+
+    & li {
+      position: relative;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--c-border);
+      transition: background 100ms ease;
+
+      &:last-child { border-bottom: none; }
+
+      &:hover { background: oklch(.97 .005 260); }
+
+      &[unread] {
+        padding-left: 2rem;
+
+        &::before {
+          content: "";
+          position: absolute;
+          top: 1.35rem; left: .75rem;
+          width: .5rem; height: .5rem;
+          background: var(--c-primary);
+          border-radius: 50%;
+        }
+
+        & h3 a { font-weight: 600; }
+      }
+
+      & h3 {
+        margin: 0 0 .25rem;
+        font-size: .875rem;
+        font-weight: 500;
+        line-height: 1.4;
+
+        & a {
+          color: var(--c-text);
+          text-decoration: none;
+
+          &:hover { color: var(--c-primary); }
+        }
+      }
+
+      & p {
+        margin: 0;
+        font-size: .8125rem;
+        line-height: 1.5;
+        color: var(--c-text-secondary);
+      }
+
+      & time {
+        display: block;
+        margin-top: .375rem;
+        font-size: .75rem;
+        color: var(--c-text-secondary);
+      }
+    }
+  }
+
+  &[loading] [items] { opacity: .5; }
+
+  &[error] [items] { display: none; }
+
+  & [error-message] {
+    display: none;
+    padding: 1.25rem;
+    font-size: .875rem;
+    color: var(--c-primary);
+    text-align: center;
+  }
+
+  &[error] [error-message] { display: block; }
+
+  & [footer] {
+    padding: .75rem 1.25rem;
+    text-align: center;
+    border-top: 1px solid var(--c-border);
+
+    & a {
+      font-size: .8125rem;
+      font-weight: 500;
+      color: var(--c-primary);
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
+}
+
+.changelog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  opacity: 0;
+  background: var(--c-backdrop);
+  transition:
+    display 200ms allow-discrete,
+    opacity 200ms ease;
+
+  @starting-style { opacity: 0; }
+}
+
+embed-content[data-open="true"] ~ .changelog-backdrop {
+  display: block;
+  opacity: 1;
+}
+
+.demo-content {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+
+  & h1 {
+    margin: 0 0 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -.025em;
+  }
+
+  & p {
+    margin: 0 0 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--c-text-secondary);
+  }
+
+  & .card {
+    padding: 1.5rem;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    & h2 {
+      margin: 0 0 .5rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    & p {
+      margin: 0;
+      font-size: .9375rem;
+      color: var(--c-text-secondary);
+    }
+  }
+}

@@ -1,1 +1,32 @@
+<embed-content id="changelog-widget" src="/changelog.json" limit="5" last-read-at="2026-03-20T00:00:00Z">
+  <button data-action="toggleDataAttribute#open=true" data-target="#changelog-widget" aria-label="Toggle changelog">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+    </svg>
 
+    <span badge></span>
+  </button>
+
+  <div panel>
+    <div header>
+      <h2>What's new</h2>
+    </div>
+
+    <ul items></ul>
+
+    <div error-message>
+      <p>Failed to load updates.</p>
+    </div>
+  </div>
+</embed-content>
+
+<div class="changelog-backdrop" data-action="removeDataAttribute#open" data-target="#changelog-widget"></div>
+
+<section class="demo-content">
+  <h1>Changelog Widget Demo</h1>
+
+  <p>
+    This page demonstrates a Headway/Beamer-style changelog widget built with the <a href="https://perron.railsdesigner.com/library/embed/">Perron Embed Content component</a>. Click the bell icon in the top-right corner to see recent updates.
+  </p>
+</section>
